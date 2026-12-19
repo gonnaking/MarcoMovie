@@ -44,6 +44,9 @@ final class AiBetaGate {
     static final String KEY_ACTIVE_CODE = "active_passcode";
     static final String KEY_ACTIVATED_AT = "activated_at_ms";
 
+    // Public builds expose the AI Cinema Lab without requiring an author-issued passcode.
+    static final boolean OPEN_ACCESS = true;
+
     static final String PLATFORM_ANDROID = "android";
     static final String PLATFORM_IOS = "ios";
     static final String PLATFORM_WINDOWS = "windows";
@@ -530,6 +533,18 @@ final class AiBetaGate {
 
     static VerifyResult currentStatus(Context ctx) {
         if (ctx == null) return VerifyResult.fail("上下文无效");
+        if (OPEN_ACCESS) {
+            return VerifyResult.success(
+                    1,
+                    "开放版",
+                    0L,
+                    0L,
+                    "all",
+                    true,
+                    true,
+                    0,
+                    "");
+        }
         return currentStatus(
                 new SharedPrefsStore(ctx),
                 MobileAuthorNotice.installedVersionCode(ctx),
